@@ -1,0 +1,16 @@
+# Force HTTPS. The InfinityFree system-wide certificate covers the bare free
+# subdomain only, so requests are redirected to the canonical https:// host.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Graceful failure (AC covered in docs/04_testing.md)
+ErrorDocument 404 /404.html
+
+# UTF-8 by default so Kazakh and Cyrillic text renders correctly
+AddDefaultCharset UTF-8
+
+# Do not serve the dotfiles
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
