@@ -10,6 +10,13 @@ ErrorDocument 404 /404.html
 # UTF-8 by default so Kazakh and Cyrillic text renders correctly
 AddDefaultCharset UTF-8
 
+# AddDefaultCharset only covers text/html and text/plain. All Kazakh and Russian
+# copy lives in dict.js, so the charset must be asserted for JS and CSS as well.
+AddCharset UTF-8 .js .css .html
+
+# No directory listings
+Options -Indexes
+
 # Do not serve the dotfiles
 <FilesMatch "^\.">
     Require all denied

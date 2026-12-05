@@ -2,7 +2,15 @@
 "use strict";
 
 (function () {
-  var DICTS = { kk: kk, ru: ru, en: en };
+  /* dict.js declares one global per language. Read them defensively: if that file
+     failed to load or parse, a bare reference here throws before window.SiteI18n is
+     assigned, and the bootstrap guard in the page swallows it — the buttons would then
+     do nothing at all, with no sign of why. */
+  var DICTS = {
+    kk: typeof kk !== "undefined" ? kk : null,
+    ru: typeof ru !== "undefined" ? ru : null,
+    en: typeof en !== "undefined" ? en : null
+  };
   var STORAGE_KEY = "lang";
   var LANGS = ["kk", "ru", "en"];
 
@@ -79,6 +87,18 @@
 
   window.SiteI18n = {
     init: function () {
+      var available = LANGS.filter(function (l) { return DICTS[l]; });
+      if (available.length < LANGS.length) {
+        /* Rather than leave dead buttons on the page, hide the switcher for the
+           languages that have no dictionary. A visitor sees fewer options; nobody
+           clicks a control that cannot work. */
+        LANGS.forEach(function (l) {
+          if (DICTS[l]) return;
+          var btn = document.querySelector('[data-lang-btn="' + l + '"]');
+          if (btn) btn.hidden = true;
+        });
+        if (!available.length) return;
+      }
       bindButtons();
       setLang(initialLang(), false);
     },

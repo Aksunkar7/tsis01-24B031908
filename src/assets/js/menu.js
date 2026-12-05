@@ -40,6 +40,9 @@
         if (event.key === "Escape" && list.classList.contains("is-open")) {
           list.classList.remove("is-open");
           toggle.setAttribute("aria-expanded", "false");
+          /* The caption must be reset here too, or Escape leaves the button
+             reading "Close menu" over a closed menu (WCAG 4.1.2). */
+          setToggleLabel(toggle, false);
           toggle.focus();
         }
       });

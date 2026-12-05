@@ -85,6 +85,18 @@ for (const hp of htmlPaths) {
         `every data-i18n key in ${path.basename(hp)} is defined (${new Set(used).size} used)${missing.length ? ' — undefined: ' + missing.join(', ') : ''}`);
 }
 
+// The inline English in index.html is the no-JavaScript default. It is a mirror of the
+// en dictionary, so it must not drift away from it.
+{
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const inline = [...html.matchAll(/data-i18n="([^"]+)"[^>]*>([^<]*)</g)];
+  const drifted = inline
+    .filter(([, k, t]) => DICT.en[k] !== undefined && t.trim() && t.trim() !== DICT.en[k])
+    .map(([, k]) => k);
+  check(drifted.length === 0,
+        `inline English matches the en dictionary (${inline.length} nodes)${drifted.length ? ' — drifted: ' + drifted.join(', ') : ''}`);
+}
+
 console.log(failures === 0
   ? '\nAll three languages are complete and consistent.'
   : `\n${failures} i18n check(s) failed.`);

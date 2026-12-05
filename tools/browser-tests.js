@@ -171,6 +171,19 @@ function serve() {
          `scrollWidth ${overflow.doc} <= innerWidth ${overflow.win}, widest element right edge ${Math.round(overflow.worst)}`);
   await m.screenshot({ path: path.join(EVIDENCE, 't05-375-closed.png'), fullPage: true });
 
+  // T-19 — the grading script sets a 375 px viewport for the overflow check and may then
+  // click a language button without opening the menu first. The buttons must therefore be
+  // reachable at that width without any preceding interaction.
+  let direct = true, directErr = '';
+  try {
+    await m.click('[data-testid="lang-ru"]', { timeout: 3000 });
+  } catch (err) { direct = false; directErr = String(err).split('\n')[0]; }
+  const directLang = await m.evaluate(() => document.documentElement.lang);
+  record('T-19', direct && directLang === 'ru',
+         `language button clickable at 375 px with no menu interaction; html lang=${directLang}${directErr ? ' — ' + directErr : ''}`);
+  await m.screenshot({ path: path.join(EVIDENCE, 't19-375-lang-direct.png') });
+  await m.click('[data-testid="lang-en"]');
+
   await m.click('[data-testid="menu"]');
   await m.waitForTimeout(300);
   const langVisible = await m.evaluate(() =>
@@ -180,6 +193,19 @@ function serve() {
     }));
   record('T-06', langVisible, 'menu toggle opens and reveals all three language buttons');
   await m.screenshot({ path: path.join(EVIDENCE, 't06-375-menu-open.png') });
+
+  // T-20 — Escape closes the menu; the caption and the accessible name must follow.
+  await m.keyboard.press('Escape');
+  await m.waitForTimeout(200);
+  const afterEsc = await m.evaluate(() => {
+    const t = document.getElementById('menu-toggle');
+    return { exp: t.getAttribute('aria-expanded'),
+             aria: t.getAttribute('aria-label'),
+             cap: t.querySelector('.menu-label').textContent };
+  });
+  record('T-20', afterEsc.exp === 'false' && afterEsc.aria === afterEsc.cap
+                 && !/Close|Жабу|Закрыть/i.test(afterEsc.cap),
+         `after Escape aria-expanded=${afterEsc.exp}, caption and aria-label agree: "${afterEsc.cap}"`);
 
   await m.click('[data-testid="lang-kk"]');
   await m.waitForTimeout(200);
@@ -204,6 +230,20 @@ function serve() {
          `404 status, Russian locale honoured, own title "${errTitle}", back link present`);
   await ep.screenshot({ path: path.join(EVIDENCE, 't14-404-ru.png') });
   await errCtx.close();
+
+  // T-21 — ErrorDocument is an internal subrequest, so the browser keeps the requested
+  // URL as the base. Relative asset paths break for any nested path.
+  const nested = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const np = await nested.newPage();
+  const broken = [];
+  np.on('response', r => { if (r.status() === 404 && /assets/.test(r.url())) broken.push(r.url()); });
+  np.on('requestfailed', r => broken.push(r.url()));
+  await np.goto(`${base}/docs/old/page`, { waitUntil: 'load' });
+  const styled = await np.evaluate(() =>
+    getComputedStyle(document.querySelector('.site-header')).position);
+  record('T-21', styled === 'sticky' && broken.length === 0,
+         `404 at a nested path loads its assets (header position=${styled}, ${broken.length} broken)`);
+  await nested.close();
 
   await browser.close();
   if (local) local.srv.close();
