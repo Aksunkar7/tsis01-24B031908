@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Page not found. Personal website of Myktybek Aksungkar.">
+  <title>Page not found — Myktybek Aksungkar</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/index.html">Myktybek Aksungkar</a>
+    </div>
+  </header>
+
+  <main id="main" style="padding-top: 3rem;">
+    <section class="card" aria-labelledby="err-title">
+      <h1 id="err-title" data-i18n="err.title">Page not found</h1>
+      <p data-i18n="err.text">The page you are looking for does not exist or has moved.</p>
+      <p><a href="/index.html" data-i18n="err.back">Back to the home page</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.built">Available in Kazakh, Russian and English.</p>
+  </footer>
+
+  <script src="assets/js/dict.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/menu.js"></script>
+  <script>
+    if (window.SiteMenu) window.SiteMenu.init();
+    if (window.SiteI18n) window.SiteI18n.init();
+  </script>
+</body>
+</html>

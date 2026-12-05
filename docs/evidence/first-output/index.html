@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal website of Myktybek Aksungkar: education, subjects, achievements, projects and contacts. In Kazakh, Russian and English.">
+  <title>Myktybek Aksungkar — Information Systems student</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="#intro" data-i18n="brand">Myktybek Aksungkar</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" data-testid="menu"
+              aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="menu-label" data-i18n="menu.open" aria-hidden="true">Open menu</span>
+      </button>
+      <nav id="site-menu" class="site-nav" aria-label="Site navigation">
+        <ul class="nav-links">
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Achievements</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="kk" data-testid="lang-kk" aria-pressed="false" lang="kk">Қазақша</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" data-testid="lang-ru" aria-pressed="false" lang="ru">Русский</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" data-testid="lang-en" aria-pressed="true" lang="en">English</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section data-section="intro" id="intro" aria-labelledby="intro-title">
+      <div class="intro-hero">
+        <p class="tagline" data-i18n="intro.title">Hello!</p>
+        <h1 id="intro-title" data-i18n="brand">Myktybek Aksungkar</h1>
+        <p class="lead" data-i18n="intro.p1">I am Myktybek Aksungkar, a third-year Information Systems student at Kazakh-British Technical University (KBTU), Almaty.</p>
+        <p data-i18n="intro.p2">I am interested in backend development and machine learning.</p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="intro.about">About this site</h2>
+        <p data-i18n="intro.aboutText">This site works in three languages: Kazakh, Russian and English. The language is switched with the buttons at the top of the page and remembered in your browser.</p>
+      </div>
+    </section>
+
+    <section data-section="education" id="education" aria-labelledby="education-title">
+      <h2 id="education-title" data-i18n="education.title">Education</h2>
+      <article class="card">
+        <h3 data-i18n="edu.kbtu.name">Kazakh-British Technical University (KBTU), Almaty</h3>
+        <p data-i18n="edu.kbtu.detail">Information Systems, third year, currently studying.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="edu.school.name">School named after M. Aubakirov</h3>
+        <p data-i18n="edu.school.detail">Alakol district, Zhetysu region.</p>
+      </article>
+    </section>
+
+    <section data-section="subjects" id="subjects" aria-labelledby="subjects-title">
+      <h2 id="subjects-title" data-i18n="subjects.title">Subjects</h2>
+      <div class="two-col">
+        <div class="card subject-group">
+          <h3 data-i18n="edu.completed">Completed subjects</h3>
+          <ul class="chip-list">
+            <li data-i18n="subj.alg">Algorithms and Data Structures</li>
+            <li data-i18n="subj.oop">Object-Oriented Programming and Design</li>
+            <li data-i18n="subj.db">Databases</li>
+            <li data-i18n="subj.arch">Computer Architecture</li>
+            <li data-i18n="subj.stat">Statistics</li>
+            <li data-i18n="subj.net">IT Infrastructure and Computer Networks</li>
+            <li data-i18n="subj.web">Web Development</li>
+            <li data-i18n="subj.iml">Introduction to Machine Learning</li>
+            <li data-i18n="subj.icpc">ICPC Olympiad Programming I</li>
+            <li data-i18n="subj.kaz">Professional Kazakh Language (C2)</li>
+            <li data-i18n="subj.rus">Russian Language</li>
+          </ul>
+        </div>
+        <div class="card subject-group">
+          <span class="badge badge-progress" data-i18n="edu.inprogress">In progress, autumn 2026</span>
+          <h3 data-i18n="edu.inprogress">In progress, autumn 2026</h3>
+          <ul class="chip-list">
+            <li data-i18n="subj.se">Software Engineering</li>
+            <li data-i18n="subj.ml">Machine Learning</li>
+            <li data-i18n="subj.sec">Cyber Security Fundamentals</li>
+            <li data-i18n="subj.is">Basics of Information Systems</li>
+            <li data-i18n="subj.biz">Fundamentals of Business for Information Systems</li>
+            <li data-i18n="subj.pres">Presentation Skills</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="activities" id="activities" aria-labelledby="activities-title">
+      <h2 id="activities-title" data-i18n="activities.title">Achievements and activities</h2>
+      <div class="two-col">
+        <article class="card">
+          <h3 data-i18n="act.icpc.title">ICPC 2024</h3>
+          <p data-i18n="act.icpc.text">Third degree diploma.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="act.sdu.title">SDU hackathon 2024</h3>
+          <p data-i18n="act.sdu.text">Third place.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="act.dombyra.title">Tumar orchestra</h3>
+          <p data-i18n="act.dombyra.text">Member of the orchestra, dombyra player. Performs at university events.</p>
+        </article>
+      </div>
+    </section>
+
+    <section data-section="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
+      <article class="card">
+        <h3 data-i18n="proj.wardrobe.title">Smart Wardrobe</h3>
+        <p data-i18n="proj.wardrobe.text">Suggests sensible outfits from the weather, the season and the user's style preferences. Django backend, Angular frontend.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="proj.course.title">University coursework projects</h3>
+        <p data-i18n="proj.course.text">Coursework projects across databases, networks and web development.</p>
+      </article>
+    </section>
+
+    <section data-section="plans" id="plans" aria-labelledby="plans-title">
+      <h2 id="plans-title" data-i18n="plans.title">Plans</h2>
+      <div class="card">
+        <p data-i18n="plans.text">To work in backend development or machine learning, and to continue into a Master's programme.</p>
+      </div>
+    </section>
+
+    <section data-section="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+      <div class="card">
+        <p data-i18n="contact.text">You can reach me by email or on GitHub.</p>
+        <ul class="contact-list">
+          <li>
+            <a href="mailto:ak_myktybek@kbtu.kz">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="contact.email">Email</span>: ak_myktybek@kbtu.kz
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Aksunkar7" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg>
+              <span data-i18n="contact.github">GitHub profile</span>: github.com/Aksunkar7
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-section="privacy" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
+      <div class="card">
+        <p data-i18n="privacy.text">The site stores only the chosen interface language, in the visitor's own browser. No cookies, no analytics, no third-party requests, no data sent anywhere.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><span data-i18n="brand">Myktybek Aksungkar</span> · <span data-i18n="footer.built">Available in Kazakh, Russian and English.</span></p>
+  </footer>
+
+  <script src="assets/js/dict.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/menu.js"></script>
+  <script>
+    if (window.SiteMenu) window.SiteMenu.init();
+    if (window.SiteI18n) window.SiteI18n.init();
+  </script>
+</body>
+</html>
