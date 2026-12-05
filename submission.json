@@ -1,17 +1,24 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B031908",
+  "full_name": "Myktybek Aksungkar",
+  "group": "Tue, 13 - 16",
+  "site_url": "https://24b031908.freedev.app",
+  "repo_url": "https://github.com/Aksunkar7/tsis01-24B031908",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Bolt.new",
+  "vibe_project_url": "https://bolt.new/p/73465588",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "InfinityFree blocks automated clients with a JavaScript challenge, so the site cannot be fetched by a script from outside a real browser",
+    "The hosting certificate covers the bare subdomain only; www.24b031908.freedev.app has no certificate and is not used",
+    "Language choice is stored in localStorage, so it does not travel in a shared link",
+    "WebKit was not tested; Blink (Chrome, Edge, Opera) and Gecko (Firefox) were",
+    "With JavaScript disabled the page is readable in English but cannot switch language",
+    "Free-tier hosting carries daily hit, inode and CPU limits and no availability guarantee"
+  ]
 }

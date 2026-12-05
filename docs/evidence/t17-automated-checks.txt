@@ -1,0 +1,54 @@
+PASS  T-01  html lang=ru, intro is Russian
+PASS  T-02  html lang=kk, Kazakh letters render, no foreign block left
+PASS  T-04  KBTU and the school present in kk/ru/en ({"kk":true,"ru":true,"en":true})
+PASS  T-03  education section reached with one navigation click
+PASS  T-12  project titles and descriptions differ in all three languages
+PASS  T-09  email and GitHub present, no phone number pattern found
+PASS  T-10  privacy section states that only the language is stored, in the browser
+PASS  T-11  1 external link(s), all https: https://github.com/Aksunkar7
+PASS  T-08  0 <img> element(s), all with non-empty alt
+PASS  T-07  17 focus stops for 14 controls, visible focus ring on each
+PASS  T-05  scrollWidth 375 <= innerWidth 375, widest element right edge 375
+PASS  T-19  language button clickable at 375 px with no menu interaction; html lang=ru
+PASS  T-06  menu toggle opens and reveals all three language buttons
+PASS  T-20  after Escape aria-expanded=false, caption and aria-label agree: "Open menu"
+PASS  T-13  language after reload is "kk"
+PASS  T-14  404 status, Russian locale honoured, own title "Страница не найдена — Мыктыбек Аксунгар", back link present
+PASS  T-21  404 at a nested path loads its assets (header position=sticky, 0 broken)
+
+17/17 passed against http://127.0.0.1:34191
+PASS  language button data-testid="lang-kk"
+PASS  language button data-testid="lang-ru"
+PASS  language button data-testid="lang-en"
+PASS  mobile menu toggle data-testid="menu"
+PASS  section data-section="intro"
+PASS  section data-section="education"
+PASS  section data-section="subjects"
+PASS  section data-section="activities"
+PASS  section data-section="projects"
+PASS  section data-section="plans"
+PASS  section data-section="contact"
+PASS  section data-section="privacy"
+PASS  <meta charset="utf-8">
+PASS  viewport meta tag
+PASS  meaningful <title>
+PASS  <html lang> is kk, ru or en
+PASS  every <img> has non-empty alt (0 images, 0 bad)
+PASS  no insecure http:// references
+
+All marker checks passed.
+PASS  dictionary "kk" exists
+PASS  dictionary "ru" exists
+PASS  dictionary "en" exists
+PASS  "kk" has all 69 keys
+PASS  "ru" has all 69 keys
+PASS  "en" has all 69 keys
+PASS  "kk" has no empty strings
+PASS  "ru" has no empty strings
+PASS  "en" has no empty strings
+PASS  no key is identical in all three languages
+PASS  every data-i18n key in index.html is defined (61 used)
+PASS  every data-i18n key in 404.html is defined (5 used)
+PASS  inline English matches the en dictionary (63 nodes)
+
+All three languages are complete and consistent.

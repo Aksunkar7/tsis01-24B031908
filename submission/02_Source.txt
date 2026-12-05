@@ -1,2 +1,28 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/Aksunkar7/tsis01-24B031908
+Vibe platform: Bolt.new
+Vibe platform project: https://bolt.new/p/73465588
+  Note: the Bolt.new free plan offers no public-link visibility for a project. The
+  share dialog only accepts individual email addresses, and the link above asks an
+  anonymous visitor to sign in. The complete evidence of what this platform produced is
+  therefore in this repository and needs no Bolt account to read:
+    docs/evidence/initial-prompt.md   the exact 855-word prompt that was sent
+    docs/evidence/first-output/       the generated output, untouched
+    ai/exchange-02.md                 the evaluation of that exchange
+  The difference between docs/evidence/first-output/ and src/ is exactly what the
+  author changed after the generation.
+Release tag: v1.0
+Live site: https://24b031908.freedev.app
+
+Contents of the repository:
+  src/                  the website, byte-for-byte as uploaded to htdocs
+  README.md             scope, links, how to run, repository map
+  AGENTS.md             instructions and conventions for AI agents
+  LICENSES.md           source, owner and licence of everything reused
+  docs/                 requirements, privacy, design, testing, review,
+                        deployment, reflection, checkpoints, CSV sources
+  docs/diagrams/        sitemap, desktop and mobile wireframes,
+                        sequence and class diagrams, editable sources
+  docs/evidence/        exact initial prompt, untouched first generated
+                        output, test screenshots, automated check output
+  ai/                   six preserved AI exchanges
+  tools/                three dependency-free verification scripts

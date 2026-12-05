@@ -26,8 +26,11 @@ There is no package manager, no bundler and no build step. Do not add one.
 
 - **No dependencies.** No npm packages at runtime, no CDN links, no web fonts.
   The hosting is Apache with PHP only and no Node.js runtime.
-- **No copy in the markup.** Every translatable string is a
-  `<span data-i18n="key">`; the text lives in `src/assets/js/dict.js`.
+- **The dictionary is the only place a string is edited.** Every translatable string is a
+  `<span data-i18n="key">` and its text lives in `src/assets/js/dict.js`. The English text
+  is also inlined in the markup as the no-JavaScript default; it is a mirror of the `en`
+  dictionary, never an independent copy, and `tools/check-i18n.js` fails if the two
+  disagree.
 - **One key space.** A key added to one language must be added to all three.
   `kk`, `ru` and `en` are all mandatory; no key may be left untranslated.
 - **Markers are contractual.** These are checked by an automated browser script

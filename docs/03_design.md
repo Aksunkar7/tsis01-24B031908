@@ -51,9 +51,13 @@ Three layers, one direction of dependency:
    layout actually needs. No class names are generated, so the markup stays readable.
 3. **Behaviour** — `i18n.js`, `menu.js`. Each touches the DOM through one entry point.
 
-Markup carries no copy. Every translatable node is `<span data-i18n="key">`, and the
-switcher fills it. This is what makes "content separate from presentation" verifiable rather
-than aspirational: `index.html` with JavaScript disabled shows the structure and no prose.
+Markup carries no copy that is maintained there. Every translatable node is
+`<span data-i18n="key">`, and the switcher fills it from the dictionary, which is the
+single place a string is edited. The English text is also present inline in `index.html`
+as the no-JavaScript default (design decision D3), so a visitor without JavaScript reads
+the page in English and loses only the ability to switch language. The two copies are
+identical and `tools/check-i18n.js` asserts that they stay identical, so the inline text
+cannot drift away from the dictionary.
 
 The eight `data-section` markers sit on the `<section>` elements themselves, not on wrappers,
 so the grading script finds them whatever the styling does later.
