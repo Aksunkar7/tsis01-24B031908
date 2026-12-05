@@ -1,0 +1,53 @@
+%% Class / module diagram - runtime structure of src/ (covers NFR-07)
+classDiagram
+    direction LR
+
+    class IndexPage {
+        +HTMLDocument document
+        +lang : string
+        +section[] dataSections
+        +render()
+    }
+
+    class Dictionary {
+        <<data>>
+        +kk : StringMap
+        +ru : StringMap
+        +en : StringMap
+        +get(lang) StringMap
+        +supported() string[]
+    }
+
+    class I18nSwitcher {
+        -current : string
+        -store : LanguageStore
+        +init() void
+        +apply(lang) void
+        +onButtonClick(event) void
+        -resolveInitial() string
+    }
+
+    class LanguageStore {
+        <<boundary>>
+        +read() string
+        +write(lang) void
+    }
+
+    class NavigationMenu {
+        -open : boolean
+        +toggle() void
+        +closeOnAnchor() void
+    }
+
+    class Stylesheet {
+        <<resource>>
+        +mobileFirstRules
+        +breakpoint375
+        +focusVisibleRing
+    }
+
+    I18nSwitcher --> Dictionary : reads strings
+    I18nSwitcher --> LanguageStore : persists choice
+    I18nSwitcher --> IndexPage : updates lang + text
+    NavigationMenu --> IndexPage : anchors to sections
+    IndexPage ..> Stylesheet : presentation only

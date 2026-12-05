@@ -1,0 +1,17 @@
+%% Sitemap - TSIS #01 personal website
+%% Single page with eight anchored sections; language is cross-cutting state, not a route.
+flowchart TD
+    ROOT["index.html<br/>single page, lang = kk | ru | en"]
+    NAV["Sticky navigation + language switch<br/>lang-kk | lang-ru | lang-en"]
+
+    ROOT --> NAV
+    NAV --> INTRO["#intro<br/>data-section=intro"]
+    NAV --> EDU["#education<br/>data-section=education"]
+    NAV --> SUB["#subjects<br/>data-section=subjects"]
+    NAV --> ACT["#activities<br/>data-section=activities"]
+    NAV --> PRJ["#projects<br/>data-section=projects"]
+    NAV --> PLN["#plans<br/>data-section=plans"]
+    NAV --> CNT["#contact<br/>data-section=contact"]
+    NAV --> PRV["#privacy<br/>data-section=privacy"]
+
+    ROOT --> N404["404.html<br/>graceful failure, keeps language"]

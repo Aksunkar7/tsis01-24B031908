@@ -1,0 +1,34 @@
+%% Sequence diagram - language switching (covers FR-01, FR-10, NFR-02, US-01)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser / DOM
+    participant S as i18n.js switcher
+    participant D as dict.js (kk, ru, en)
+    participant L as localStorage
+
+    Note over B,S: page load
+    B->>S: DOMContentLoaded
+    S->>L: read "lang"
+    alt stored language exists
+        L-->>S: "kk" | "ru" | "en"
+    else first visit
+        L-->>S: null
+        S->>B: read navigator.language
+        B-->>S: browser locale
+        S->>S: map to supported language, else "en"
+    end
+    S->>D: getDictionary(lang)
+    D-->>S: key to string map
+    S->>B: set documentElement.lang
+    S->>B: fill every [data-i18n] node
+    S->>B: set aria-pressed on active language button
+
+    Note over V,L: visitor switches language
+    V->>B: click [data-testid="lang-ru"]
+    B->>S: click event
+    S->>D: getDictionary("ru")
+    D-->>S: key to string map
+    S->>B: set documentElement.lang = "ru"
+    S->>B: rewrite all [data-i18n] text and title
+    S->>L: write "lang" = "ru"
+    S-->>V: same scroll position, Russian content

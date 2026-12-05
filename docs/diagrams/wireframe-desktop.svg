@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 980" width="1200" height="980" font-family="sans-serif">
+  <title>Low-fidelity desktop wireframe, 1200 px and wider</title>
+  <rect width="1200" height="980" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="978" fill="none" stroke="#999"/>
+  <text x="16" y="24" font-size="13" fill="#666">Desktop wireframe — viewport 1200 px (layout holds to 1920 px, content capped at 1100 px)</text>
+
+  <!-- sticky header -->
+  <rect x="40" y="40" width="1120" height="64" fill="#f2f2f2" stroke="#444"/>
+  <text x="56" y="78" font-size="15" fill="#111">LOGO / name</text>
+  <text x="300" y="78" font-size="13" fill="#333">intro · education · subjects · activities · projects · plans · contact</text>
+  <rect x="960" y="56" width="56" height="32" fill="#fff" stroke="#444"/><text x="976" y="77" font-size="13">ҚАЗ</text>
+  <rect x="1024" y="56" width="56" height="32" fill="#fff" stroke="#444"/><text x="1042" y="77" font-size="13">РУС</text>
+  <rect x="1088" y="56" width="56" height="32" fill="#111" stroke="#111"/><text x="1104" y="77" font-size="13" fill="#fff">ENG</text>
+  <text x="56" y="122" font-size="11" fill="#888">header is sticky · language buttons carry data-testid="lang-kk|lang-ru|lang-en" · active button has aria-pressed="true"</text>
+
+  <!-- intro -->
+  <rect x="40" y="136" width="1120" height="190" fill="none" stroke="#444"/>
+  <text x="56" y="160" font-size="12" fill="#888">data-section="intro"</text>
+  <circle cx="148" cy="250" r="56" fill="#eee" stroke="#444"/>
+  <text x="112" y="255" font-size="11" fill="#666">photo (alt)</text>
+  <rect x="240" y="196" width="520" height="26" fill="#ddd"/>
+  <rect x="240" y="236" width="700" height="14" fill="#eee"/>
+  <rect x="240" y="260" width="660" height="14" fill="#eee"/>
+  <rect x="240" y="292" width="150" height="32" fill="#111"/><text x="262" y="314" font-size="12" fill="#fff">contact me</text>
+
+  <!-- education + subjects, two columns -->
+  <rect x="40" y="346" width="548" height="230" fill="none" stroke="#444"/>
+  <text x="56" y="370" font-size="12" fill="#888">data-section="education"</text>
+  <rect x="56" y="386" width="300" height="20" fill="#ddd"/>
+  <rect x="56" y="420" width="500" height="12" fill="#eee"/>
+  <rect x="56" y="442" width="470" height="12" fill="#eee"/>
+  <rect x="56" y="476" width="500" height="12" fill="#eee"/>
+  <rect x="56" y="498" width="420" height="12" fill="#eee"/>
+  <text x="56" y="540" font-size="11" fill="#888">KBTU · major · previous high school</text>
+
+  <rect x="612" y="346" width="548" height="230" fill="none" stroke="#444"/>
+  <text x="628" y="370" font-size="12" fill="#888">data-section="subjects"</text>
+  <rect x="628" y="386" width="240" height="20" fill="#ddd"/>
+  <rect x="628" y="418" width="150" height="26" fill="#f2f2f2" stroke="#bbb"/>
+  <rect x="790" y="418" width="150" height="26" fill="#f2f2f2" stroke="#bbb"/>
+  <rect x="952" y="418" width="150" height="26" fill="#f2f2f2" stroke="#bbb"/>
+  <rect x="628" y="456" width="150" height="26" fill="#f2f2f2" stroke="#bbb"/>
+  <rect x="790" y="456" width="150" height="26" fill="#f2f2f2" stroke="#bbb"/>
+  <rect x="952" y="456" width="150" height="26" fill="#f2f2f2" stroke="#bbb"/>
+  <text x="628" y="520" font-size="11" fill="#888">chips, one per subject, each with a short accurate description on focus</text>
+
+  <!-- activities -->
+  <rect x="40" y="596" width="1120" height="110" fill="none" stroke="#444"/>
+  <text x="56" y="620" font-size="12" fill="#888">data-section="activities"</text>
+  <rect x="56" y="636" width="340" height="52" fill="#f7f7f7" stroke="#bbb"/>
+  <rect x="412" y="636" width="340" height="52" fill="#f7f7f7" stroke="#bbb"/>
+  <rect x="768" y="636" width="376" height="52" fill="#f7f7f7" stroke="#bbb"/>
+
+  <!-- projects -->
+  <rect x="40" y="726" width="1120" height="130" fill="none" stroke="#444"/>
+  <text x="56" y="750" font-size="12" fill="#888">data-section="projects"</text>
+  <rect x="56" y="766" width="354" height="74" fill="#f7f7f7" stroke="#bbb"/>
+  <rect x="426" y="766" width="354" height="74" fill="#f7f7f7" stroke="#bbb"/>
+  <rect x="796" y="766" width="348" height="74" fill="#f7f7f7" stroke="#bbb"/>
+  <text x="56" y="852" font-size="11" fill="#888">cards; external links open over HTTPS only, rel="noopener noreferrer"</text>
+
+  <!-- plans + contact + privacy -->
+  <rect x="40" y="876" width="360" height="80" fill="none" stroke="#444"/>
+  <text x="56" y="900" font-size="12" fill="#888">data-section="plans"</text>
+  <rect x="424" y="876" width="360" height="80" fill="none" stroke="#444"/>
+  <text x="440" y="900" font-size="12" fill="#888">data-section="contact"</text>
+  <text x="440" y="926" font-size="11" fill="#666">mail link + professional profiles, no phone, no address</text>
+  <rect x="808" y="876" width="352" height="80" fill="none" stroke="#444"/>
+  <text x="824" y="900" font-size="12" fill="#888">data-section="privacy"</text>
+  <text x="824" y="926" font-size="11" fill="#666">what the site stores: language choice only</text>
+</svg>
