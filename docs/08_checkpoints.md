@@ -111,10 +111,64 @@ matters — what the review changed.
 
 *Criteria: traceability, executed tests, defects, agentic review, corrections.*
 
-*To be completed after the tests are executed.*
+**Reviewed:** 6 December 2026, by the author, against the T6 and T7 criteria.
+**Artefacts:** `docs/tests.csv`, `docs/04_testing.md`, `docs/05_ai_review.md`, `tools/`,
+`docs/evidence/`.
+
+**What the review changed:**
+
+1. **The traceability table stopped being written by hand.** The first version was typed
+   out, which means it is a second copy of `requirements.csv` and `tests.csv` that can
+   silently disagree with them. It is now generated from both files by a script, so a test
+   that changes result cannot leave a stale row behind.
+2. **The review was given to an agent that had not seen the code being written.** The
+   obvious shortcut was to review it in the same session. That review would have been
+   worthless in a specific way: the reviewer would have known why every line was as it is,
+   and that knowledge is what hides the mistake. A separate agent received the repository,
+   the requirements and the conventions, and nothing else.
+3. **It found a defect that would have cost the submission.** The three language buttons
+   lived inside the collapsible menu, so at 375 px — the width the grading script must use
+   to check for horizontal overflow — they measured 0×0 and could not be clicked. AC-01,
+   AC-02, AC-12 and the `<html lang>` constraint would have failed together. The existing
+   suite passed 14 of 14 on that build, because it exercised language switching at 1280 px
+   and the menu at 375 px and never combined the two.
+4. **Three findings were rejected, and only because they were checked.** WCAG 3.1.2 turned
+   out to exempt proper nouns; the brief asks for project links only when safe to publish;
+   the warning about a redirect loop was settled against the live host. Verifying the
+   agent rather than deferring to it is the part of T7 that is easy to skip.
+5. **Three regression tests were added** — T-19, T-20, T-21 — so that none of the three
+   confirmed defects can return unnoticed. The suite went from 18 planned tests to 21, all
+   executed.
 
 ## Checkpoint #05 — Launch review
 
 *Criteria: public URL, final evidence, reflection, demonstration.*
 
-*To be completed after deployment.*
+**Reviewed:** 6 December 2026, by the author, against the T8 criteria.
+**Artefacts:** the live site at `https://24b031908.freedev.app`,
+`docs/06_deployment.md`, `docs/07_reflection.md`, `docs/evidence/`, the `v1.0` tag.
+
+**What the review changed:**
+
+1. **The deployed site was treated as a different system from the local one.** Everything
+   was re-checked against the public URL rather than assumed to carry over: HTTPS, the
+   `http://` redirect, all three languages with the Kazakh characters, the narrow-viewport
+   menu, the 404 path, the external link, and four browsers plus an iPhone. The `.htaccess`
+   rules in particular only exist on the server; locally they do nothing.
+2. **Limitations were written down rather than left out.** Six are recorded in
+   `docs/06_deployment.md`, including the two that are inconvenient to admit: InfinityFree
+   blocks automated clients, so the test runner cannot be pointed at the public URL and the
+   deployed evidence is screenshots; and WebKit was seen exactly once, informally, on the
+   participant's iPhone.
+3. **A risk from the requirements turned out to be imaginary.** R1 had rated "SSL
+   certificate not issued in time" as the critical path. Free subdomains are covered by a
+   system-wide certificate automatically, so there was nothing to wait for — but the same
+   certificate does not cover `www.`, which is a real constraint the risk register had not
+   anticipated and which now appears nowhere in the submission.
+4. **The release order was fixed deliberately.** `submission.json` carries the live URL, so
+   it must be committed *before* the tag is created, or the graded commit would hold an
+   empty `site_url`. The sequence is: deploy, read the URL, fill `submission.json`, commit,
+   tag `v1.0`, push the tag, read the full SHA, submit the form.
+
+**The demonstration itself has not taken place.** It is part of the assessment rather than
+of the work, and this document records only what has actually happened.
