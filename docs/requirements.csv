@@ -1,0 +1,36 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch between Kazakh Russian and English on every main page,high,1
+FR-02,FR,,Site presents education at KBTU including major and previous high school,high,1
+FR-03,FR,,Site lists completed subjects with accurate short descriptions,high,1
+FR-04,FR,,Site presents hobbies achievements and extracurricular activities,medium,1
+FR-05,FR,,Site presents projects and evidence of skills with links only when safe to publish,high,1
+FR-06,FR,,Site presents future study and career plans,medium,1
+FR-07,FR,,Site provides a contact method that does not expose private identifiers,high,1
+FR-08,FR,,Site shows a short privacy statement describing what data it collects,high,2
+FR-09,FR,,Visitor can reach every content section from the navigation on any main page,high,1
+FR-10,FR,,Selected language persists across page reloads within the same browser,medium,2
+NFR-01,NFR,,Layout is usable from 320 px to 1920 px with no horizontal scrolling at 375 px,high,1
+NFR-02,NFR,,Language can be changed in one interaction from any main page,high,1
+NFR-03,NFR,,Pages use semantic landmarks alt text keyboard focus and contrast of at least 4.5 to 1,high,2
+NFR-04,NFR,,No phone number home address grades documents or private photos are published,high,1
+NFR-05,NFR,,All pages and assets load over HTTPS and no secret appears in the repository or its history,high,2
+NFR-06,NFR,,Initial page weight stays under 150 KB and no blocking third party request is made,medium,2
+NFR-07,NFR,,Content is stored separately from markup and the site runs with no build step and no runtime dependency,high,1
+US-01,US,FR-01,As a visitor I want to read the whole site in my own language so that I do not have to guess at unfamiliar words,high,1
+AC-01,AC,US-01,"Given any main page, When I activate the RU control, Then every visible text is Russian and the html lang attribute is ru",high,1
+AC-02,AC,US-01,"Given any main page, When I activate the KK control, Then Kazakh specific characters render correctly and no block remains in another language",high,1
+US-02,US,FR-02,As a scholarship reviewer I want to find education details quickly so that I can verify the applicant,high,1
+AC-03,AC,US-02,"Given the home page, When it loads, Then the education section is reachable from the navigation in one click",high,1
+AC-04,AC,US-02,"Given the education section, When I read it in the active language, Then KBTU the major and the previous high school are all present",high,1
+US-03,US,NFR-01,As a visitor on a phone I want the site to fit my screen so that I can read it without zooming,high,1
+AC-05,AC,US-03,"Given a viewport 375 px wide, When I load any main page, Then the document does not scroll horizontally",high,1
+AC-06,AC,US-03,"Given a viewport 375 px wide, When the language controls sit inside the collapsed menu, Then the menu control is visible and opens them",high,1
+US-04,US,NFR-03,As a keyboard or screen reader user I want to navigate the site so that a mouse only design does not block me,medium,2
+AC-07,AC,US-04,"Given any main page, When I move through it with the Tab key only, Then every interactive element is reachable and shows a visible focus ring",medium,2
+AC-08,AC,US-04,"Given any main page, When the images have loaded, Then every img element carries a non empty alt attribute",high,2
+US-05,US,FR-07,As a visitor I want to contact the author so that I can follow up without exchanging private data,high,2
+AC-09,AC,US-05,"Given the contact section, When I read it, Then a working contact method is present and no phone number or home address appears",high,2
+AC-10,AC,US-05,"Given the privacy section, When I read it in the active language, Then it states what the site collects and how to reach the author about it",high,2
+US-06,US,FR-05,As a recruiter I want to see evidence of skills so that I can judge the work rather than the claims,medium,1
+AC-11,AC,US-06,"Given the projects section, When I open every external link, Then each one loads over HTTPS and returns no error",high,2
+AC-12,AC,US-06,"Given the projects section, When I switch language, Then every project title and description is translated",medium,1
