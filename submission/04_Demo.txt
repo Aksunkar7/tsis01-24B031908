@@ -10,6 +10,7 @@ Known limitations:
   https://24b031908.freedev.app — www.24b031908.freedev.app has no certificate.
 - Language choice is stored in localStorage, so it does not travel in a shared link;
   a visitor opening a link gets their own stored or browser-derived language.
-- WebKit was not tested. Blink (Chrome, Edge, Opera) and Gecko (Firefox) were.
+- WebKit was exercised once, informally, on an iPhone during the usability session.
+  Blink (Chrome, Edge, Opera) and Gecko (Firefox) were tested systematically.
 - With JavaScript disabled the page is readable in English but cannot switch language.
 - Free-tier hosting carries daily hit, inode and CPU limits and no availability guarantee.

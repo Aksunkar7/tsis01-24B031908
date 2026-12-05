@@ -10,6 +10,10 @@ Vibe platform project: https://bolt.new/p/73465588
     ai/exchange-02.md                 the evaluation of that exchange
   The difference between docs/evidence/first-output/ and src/ is exactly what the
   author changed after the generation.
+  The submission form asks for this link "only if it is shareable" and says to leave it
+  empty otherwise, so the form field was left empty deliberately. The URL is recorded
+  here and in submission.json because it is factually the project's address; it is not
+  put in the form because it would not open for anyone but the author.
 Release tag: v1.0
 Live site: https://24b031908.freedev.app
 
