@@ -75,7 +75,37 @@ matters — what the review changed.
 
 *Criteria: first deployed or local version, repository structure, identified risks.*
 
-*To be completed after the first version is generated and reviewed.*
+**Reviewed:** 5 December 2026, by the author, against the T4, T5 and T8 criteria.
+**Artefacts:** `docs/evidence/first-output/` (the untouched generated version), `src/`
+(the corrected release), the deployed site at `https://24b031908.freedev.app`.
+
+**What the review changed:**
+
+1. **Eight defects were found in the generated first version and fixed before release.**
+   They are listed individually in `docs/04_testing.md`. The one that mattered most was
+   found by reading rather than by any tool: the Kazakh text named ҚазҰТУ, a different
+   university. No automated check could have caught it, because the sentence was
+   well-formed, correctly spelled Kazakh that happened to be about the wrong institution.
+2. **The generated output was separated from the release.** The first instinct was to fix
+   the files in place. T4 requires the first usable output as evidence, and evidence that
+   has been edited is not evidence, so the export was preserved untouched at
+   `docs/evidence/first-output/` and `src/` became a corrected copy. The difference
+   between the two directories is now the auditable record of what the author changed.
+3. **The repository structure was verified by script, not by eye.** Every path the
+   submission guide lists was checked for existence with the exact spelling, because the
+   guide says file and folder names are case-sensitive and that a wrongly formatted
+   submission is rejected without the right to resubmit. The check confirmed that
+   `src/.htaccess` had survived the transfer — a dotfile is exactly the kind of thing a
+   Windows unzip silently drops.
+4. **Two risks were identified that had not been anticipated in `01_requirements.md`.**
+   First, InfinityFree blocks automated clients, so the test suite cannot be pointed at
+   the public URL and the deployed site must be verified by hand. Second, the system-wide
+   certificate covers the bare subdomain only, so `www.` is unusable and must appear
+   nowhere in the submission. Both are recorded in `docs/06_deployment.md`.
+5. **Risk R1 turned out not to exist.** The requirements had rated "SSL certificate not
+   issued in time" as the critical path. InfinityFree now issues a system-wide certificate
+   automatically for free subdomains, so there was nothing to wait for. The risk register
+   was right to flag it and wrong about the mechanism.
 
 ## Checkpoint #04 — Quality review
 
