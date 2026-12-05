@@ -26,8 +26,14 @@ limitations below.
 
 ## Launch date
 
-- **5 December 2026** — release uploaded to `htdocs` through the InfinityFree File
-  Manager and verified over HTTPS.
+- **5 December 2026** — first upload to `htdocs` through the InfinityFree File Manager,
+  verified over HTTPS in Kazakh, Russian and English.
+- **6 December 2026** — that upload was **replaced**. It predated the corrections made
+  after the independent review, so the live site still carried the defect where the
+  language buttons sat inside the collapsible menu and could not be clicked at 375 px.
+  The mismatch was caught by comparing the tagged `src/` against the uploaded files
+  rather than by looking at the site, which looked fine. Re-uploaded, re-verified, and
+  tagged.
 - **6 December 2026** — cross-browser verification and the final release tag.
 
 ## Deployment method
@@ -41,16 +47,18 @@ placeholder files (`index2.html` and a zero-byte marker) were deleted so that ou
 
 ```
 htdocs/
-  index.html       9.82 KB
-  404.html         1.8 KB
-  .htaccess        518 B
-  assets/css/style.css
-  assets/js/dict.js
-  assets/js/i18n.js
-  assets/js/menu.js
+  index.html             9826 B
+  404.html               1839 B
+  .htaccess               755 B
+  assets/css/style.css   7788 B
+  assets/js/dict.js     15721 B
+  assets/js/i18n.js      3950 B
+  assets/js/menu.js      2216 B
 ```
 
-This is byte-for-byte the contents of `src/` in the tagged commit. There is no build step
+This is byte-for-byte the contents of `src/` in the tagged commit, and it was checked
+that way: the files were compared by checksum against the tag, not by eye. The first
+upload passed a visual check and was still the wrong version. There is no build step
 and no transformation between the repository and the server, which is why the two can be
 compared directly.
 

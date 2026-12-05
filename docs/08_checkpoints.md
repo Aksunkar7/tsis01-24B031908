@@ -170,5 +170,13 @@ matters — what the review changed.
    empty `site_url`. The sequence is: deploy, read the URL, fill `submission.json`, commit,
    tag `v1.0`, push the tag, read the full SHA, submit the form.
 
+5. **The deployed site was compared with the tag by checksum, not by eye.** This is what
+   caught the last defect of the project: the site had been uploaded before the review
+   corrections, so the live version still hid the language buttons inside the collapsible
+   menu — the one defect that would have cost the most. It looked correct in a browser,
+   and it passed every manual check that had been run against it, because the fault was
+   not in how the page looked but in which version of it was there. Comparing artefacts
+   found what inspecting them had not.
+
 **The demonstration itself has not taken place.** It is part of the assessment rather than
 of the work, and this document records only what has actually happened.
